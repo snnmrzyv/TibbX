@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TibbX - Xəstə Paneli</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dashboard Navbar -->
+    <nav class="dashboard-navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>TibbX</span>
+            </a>
+            
+            <div class="dashboard-user">
+                <div class="user-info">
+                    <span class="user-name">Xəstə: Əli Hüseynov</span>
+                    <span class="user-role">Xəstə paneli</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user-injured"></i>
+                </div>
+                <div class="user-dropdown">
+                    <a href="#"><i class="fas fa-user"></i> Profil</a>
+                    <a href="#"><i class="fas fa-cog"></i> Tənzimləmələr</a>
+                    <a href="index.html" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Çıxış</a>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Əsas Səhifə</a></li>
+                <li><a href="#appointments"><i class="fas fa-calendar-check"></i> Növbələrim</a></li>
+                <li><a href="#doctors"><i class="fas fa-user-md"></i> Həkimlər</a></li>
+                <li><a href="#prescriptions"><i class="fas fa-prescription"></i> Reseptlərim</a></li>
+                <li><a href="#pharmacies"><i class="fas fa-clinic-medical"></i> Apteklər</a></li>
+                <li><a href="#messages"><i class="fas fa-comments"></i> Mesajlar</a></li>
+                <li><a href="#profile"><i class="fas fa-user"></i> Profilim</a></li>
+                <li><a href="#settings"><i class="fas fa-cog"></i> Tənzimləmələr</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="emergency-contact">
+                    <i class="fas fa-ambulance"></i>
+                    <div>
+                        <h4>Təcili yardım</h4>
+                        <p>112</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Xoş gəlmisiniz, Əli!</h1>
+                <p>Son fəaliyyətləriniz və gələcək növbələriniz</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon appointment">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Gələcək növbə</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon prescription">
+                        <i class="fas fa-prescription"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Aktiv resept</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon message">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>2</h3>
+                        <p>Oxunmamış mesaj</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon pharmacy">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1</h3>
+                        <p>Çatdırılma gözləyir</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Sürətli Hərəkətlər</h2>
+                <div class="action-buttons">
+                    <a href="#new-appointment" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Yeni Növbə
+                    </a>
+                    <a href="#view-doctors" class="btn btn-outline">
+                        <i class="fas fa-user-md"></i> Həkim Seç
+                    </a>
+                    <a href="#view-prescriptions" class="btn btn-outline">
+                        <i class="fas fa-file-medical"></i> Reseptlərim
+                    </a>
+                    <a href="#emergency" class="btn btn-danger">
+                        <i class="fas fa-ambulance"></i> Təcili Yardım
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Upcoming Appointments -->
+            <section id="appointments" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Gələcək Növbələr</h2>
+                    <a href="#all-appointments" class="btn btn-outline btn-small">Hamısını gör</a>
+                </div>
+                
+                <div class="appointments-list">
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <div class="appointment-doctor">
+                                <div class="doctor-avatar">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div>
+                                    <h4>Dr. Ayşə Əliyeva</h4>
+                                    <p>Ümumi həkim</p>
+                                </div>
+                            </div>
+                            <span class="appointment-status scheduled">Təyin edilib</span>
+                        </div>
+                        
+                        <div class="appointment-details">
+                            <div class="detail">
+                                <i class="fas fa-calendar"></i>
+                                <span>27 Dekabr 2023</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>11:00 - 11:30</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-video"></i>
+                                <span>Onlayn görüş</span>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-actions">
+                            <button class="btn btn-outline btn-small">Ləğv et</button>
+                            <button class="btn btn-primary btn-small">Başlat</button>
+                        </div>
+                    </div>
+                    
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <div class="appointment-doctor">
+                                <div class="doctor-avatar">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div>
+                                    <h4>Dr. Mehmet Yılmaz</h4>
+                                    <p>Kardioloq</p>
+                                </div>
+                            </div>
+                            <span class="appointment-status scheduled">Təyin edilib</span>
+                        </div>
+                        
+                        <div class="appointment-details">
+                            <div class="detail">
+                                <i class="fas fa-calendar"></i>
+                                <span>5 Yanvar 2024</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>14:00 - 14:45</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-video"></i>
+                                <span>Onlayn görüş</span>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-actions">
+                            <button class="btn btn-outline btn-small">Ləğv et</button>
+                            <button class="btn btn-primary btn-small">Xatırlatma</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Recent Prescriptions -->
+            <section id="prescriptions" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Son Reseptlərim</h2>
+                    <a href="#all-prescriptions" class="btn btn-outline btn-small">Hamısını gör</a>
+                </div>
+                
+                <div class="prescriptions-list">
+                    <div class="prescription-card">
+                        <div class="prescription-header">
+                            <h4>Qrip müalicəsi</h4>
+                            <span class="prescription-status delivered">Çatdırılıb</span>
+                        </div>
+                        
+                        <div class="prescription-details">
+                            <div class="detail">
+                                <i class="fas fa-user-md"></i>
+                                <span>Dr. Ayşə Əliyeva</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-calendar"></i>
+                                <span>20 Dekabr 2023</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clinic-medical"></i>
+                                <span>Səhiyyə Apteki</span>
+                            </div>
+                        </div>
+                        
+                        <div class="medications">
+                            <h5>Dərmanlar:</h5>
+                            <ul>
+                                <li>Parasetamol 500mg - gündə 3 dəfə, 7 gün</li>
+                                <li>Vitamin C 1000mg - gündə 1 dəfə, 10 gün</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="prescription-actions">
+                            <button class="btn btn-outline btn-small">Detallar</button>
+                            <button class="btn btn-primary btn-small">Yenidən sifariş et</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Find Doctors -->
+            <section id="doctors" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Mövcud Həkimlər</h2>
+                    <a href="#all-doctors" class="btn btn-outline btn-small">Hamısını gör</a>
+                </div>
+                
+                <div class="doctors-grid">
+                    <div class="doctor-card">
+                        <div class="doctor-avatar large">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>Dr. Ayşə Əliyeva</h4>
+                        <p class="specialty">Ümumi həkim</p>
+                        <p class="rating">
+                            <i class="fas fa-star"></i> 4.8 (124 rəy)
+                        </p>
+                        <p class="availability">
+                            <i class="fas fa-circle online"></i> Onlayn
+                        </p>
+                        <button class="btn btn-primary btn-small btn-block">Növbəyə yazıl</button>
+                    </div>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-avatar large">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>Dr. Mehmet Yılmaz</h4>
+                        <p class="specialty">Kardioloq</p>
+                        <p class="rating">
+                            <i class="fas fa-star"></i> 4.9 (89 rəy)
+                        </p>
+                        <p class="availability">
+                            <i class="fas fa-circle offline"></i> 2 saat sonra
+                        </p>
+                        <button class="btn btn-outline btn-small btn-block">Növbəyə yazıl</button>
+                    </div>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-avatar large">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>Dr. Fatma Kaya</h4>
+                        <p class="specialty">Dermatoloq</p>
+                        <p class="rating">
+                            <i class="fas fa-star"></i> 4.7 (156 rəy)
+                        </p>
+                        <p class="availability">
+                            <i class="fas fa-circle online"></i> Onlayn
+                        </p>
+                        <button class="btn btn-primary btn-small btn-block">Növbəyə yazıl</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- New Appointment Modal -->
+    <div id="new-appointment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yeni Növbə</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="new-appointment-form">
+                    <div class="form-group">
+                        <label for="appointment-doctor">Həkim seçin</label>
+                        <select id="appointment-doctor" required>
+                            <option value="">Həkim seçin</option>
+                            <option value="1">Dr. Ayşə Əliyeva - Ümumi həkim</option>
+                            <option value="2">Dr. Mehmet Yılmaz - Kardioloq</option>
+                            <option value="3">Dr. Fatma Kaya - Dermatoloq</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-date">Tarix</label>
+                        <input type="date" id="appointment-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-time">Saat</label>
+                        <select id="appointment-time" required>
+                            <option value="">Saat seçin</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-symptoms">Simptomlar</label>
+                        <textarea id="appointment-symptoms" rows="3" placeholder="Simptomlarınızı təsvir edin..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-type">Görüş növü</label>
+                        <select id="appointment-type" required>
+                            <option value="online">Onlayn görüş</option>
+                            <option value="phone">Telefon görüşü</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Növbəni təyin et</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Dashboard əlavəsi -->
+<section id="subscription-status" class="dashboard-section">
+    <div class="section-header">
+        <h2>Abonəlik Statusu</h2>
+        <a href="index.html#subscription" class="btn btn-outline btn-small">Paketi Dəyiş</a>
+    </div>
+    
+    <div class="subscription-status-card">
+        <div class="status-header">
+            <div>
+                <h3>Premium Paket</h3>
+                <p class="status-active"><i class="fas fa-circle"></i> Aktiv</p>
+            </div>
+            <div class="plan-price">
+                <span>₼ 29.99</span>
+                <small>/aylıq</small>
+            </div>
+        </div>
+        
+        <div class="status-details">
+            <div class="detail">
+                <i class="fas fa-calendar"></i>
+                <div>
+                    <span>Bitmə tarixi</span>
+                    <strong>27 Yanvar 2024</strong>
+                </div>
+            </div>
+            <div class="detail">
+                <i class="fas fa-user-md"></i>
+                <div>
+                    <span>Həkim görüşü</span>
+                    <strong>Hədsiz / istifadə: 3</strong>
+                </div>
+            </div>
+            <div class="detail">
+                <i class="fas fa-truck"></i>
+                <div>
+                    <span>Çatdırılma</span>
+                    <strong>Pulsuz / istifadə: 1</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Aylıq istifadə</span>
+                <span>25%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 25%"></div>
+            </div>
+        </div>
+        
+        <div class="status-actions">
+            <button class="btn btn-outline btn-small" id="view-details">Detallar</button>
+            <button class="btn btn-primary btn-small" id="upgrade-plan">Paketi Yüksəlt</button>
+        </div>
+    </div>
+</section>
+
+<!-- Doctor Dashboard əlavəsi -->
+<section id="doctor-subscription" class="dashboard-section">
+    <div class="section-header">
+        <h2>Professional Paket</h2>
+        <span class="badge premium">Premium</span>
+    </div>
+    
+    <div class="doctor-subscription-info">
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fas fa-users"></i>
+                <div>
+                    <h4>Xəstə Limiti</h4>
+                    <p>500 aktiv xəstə</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-video"></i>
+                <div>
+                    <h4>Görüş Sayı</h4>
+                    <p>Gündə 20 görüş</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-chart-line"></i>
+                <div>
+                    <h4>Analitika</h4>
+                    <p>Tam statistika</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-crown"></i>
+                <div>
+                    <h4>Prioritet</h4>
+                    <p>Yüksək prioritet</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="doctor-actions">
+            <button class="btn btn-outline">Statistikanı gör</button>
+            <button class="btn btn-primary">Paketi yüksəlt</button>
+        </div>
+    </div>
+</section>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Dashboard xüsusi JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Çıxış düyməsi
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('tibbx_current_user');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // Yeni növbə modalını açmaq
+            const newAppointmentBtn = document.querySelector('a[href="#new-appointment"]');
+            if (newAppointmentBtn) {
+                newAppointmentBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('new-appointment-modal').classList.add('active');
+                });
+            }
+            
+            // Həkim kartlarına klik olunduqda
+            const doctorBookBtns = document.querySelectorAll('.doctors-grid .btn');
+            doctorBookBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.getElementById('new-appointment-modal').classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

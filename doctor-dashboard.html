@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TibbX - Həkim Paneli</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dashboard Navbar -->
+    <nav class="dashboard-navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>TibbX</span>
+            </a>
+            
+            <div class="dashboard-user">
+                <div class="user-info">
+                    <span class="user-name">Dr. Ayşə Əliyeva</span>
+                    <span class="user-role">Həkim paneli</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="user-dropdown">
+                    <a href="#"><i class="fas fa-user"></i> Profil</a>
+                    <a href="#"><i class="fas fa-cog"></i> Tənzimləmələr</a>
+                    <a href="index.html" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Çıxış</a>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Əsas Səhifə</a></li>
+                <li><a href="#today-appointments"><i class="fas fa-calendar-day"></i> Bugünkü növbələr</a></li>
+                <li><a href="#all-appointments"><i class="fas fa-calendar-alt"></i> Bütün növbələr</a></li>
+                <li><a href="#patients"><i class="fas fa-users"></i> Xəstələrim</a></li>
+                <li><a href="#prescriptions"><i class="fas fa-prescription"></i> Resept yaz</a></li>
+                <li><a href="#messages"><i class="fas fa-comments"></i> Mesajlar</a></li>
+                <li><a href="#schedule"><i class="fas fa-clock"></i> Cədvəl</a></li>
+                <li><a href="#profile"><i class="fas fa-user"></i> Profilim</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="online-status">
+                    <div class="status-toggle">
+                        <span>Onlayn status</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="status-text">Onlayn - növbə qəbul edirsiniz</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Xoş gəlmisiniz, Dr. Ayşə!</h1>
+                <p>Bugün 5 növbəniz var. 3-ü gözləyir, 1-i davam edir, 1-i tamamlanıb.</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon appointment">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Bugünkü növbə</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon patient">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>42</h3>
+                        <p>Ümumi xəstə</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon message">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Yeni mesaj</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon earnings">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>₼ 1,240</h3>
+                        <p>Bu ay qazanc</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Today's Appointments -->
+            <section id="today-appointments" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Bugünkü Növbələr</h2>
+                    <div class="time-display">
+                        <i class="fas fa-clock"></i>
+                        <span id="current-time">14:30</span>
+                    </div>
+                </div>
+                
+                <div class="appointments-list">
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <div class="appointment-patient">
+                                <div class="patient-avatar">
+                                    <i class="fas fa-user-injured"></i>
+                                </div>
+                                <div>
+                                    <h4>Əli Hüseynov</h4>
+                                    <p>35 yaş, Kişi</p>
+                                </div>
+                            </div>
+                            <span class="appointment-status in-progress">Davam edir</span>
+                        </div>
+                        
+                        <div class="appointment-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>14:00 - 14:30</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-video"></i>
+                                <span>Onlayn görüş</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-stethoscope"></i>
+                                <span>Baş ağrısı, halsızlıq</span>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-actions">
+                            <button class="btn btn-primary btn-small">Görüşə davam et</button>
+                            <button class="btn btn-outline btn-small">Tamamla</button>
+                        </div>
+                    </div>
+                    
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <div class="appointment-patient">
+                                <div class="patient-avatar">
+                                    <i class="fas fa-user-injured"></i>
+                                </div>
+                                <div>
+                                    <h4>Leyla Məmmədova</h4>
+                                    <p>28 yaş, Qadın</p>
+                                </div>
+                            </div>
+                            <span class="appointment-status waiting">Gözləyir</span>
+                        </div>
+                        
+                        <div class="appointment-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>14:30 - 15:00</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-video"></i>
+                                <span>Onlayn görüş</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-stethoscope"></i>
+                                <span>Öskürək, qızdırma</span>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-actions">
+                            <button class="btn btn-primary btn-small">Başlat</button>
+                            <button class="btn btn-outline btn-small">Ləğv et</button>
+                        </div>
+                    </div>
+                    
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <div class="appointment-patient">
+                                <div class="patient-avatar">
+                                    <i class="fas fa-user-injured"></i>
+                                </div>
+                                <div>
+                                    <h4>Rəşid İbrahimov</h4>
+                                    <p>52 yaş, Kişi</p>
+                                </div>
+                            </div>
+                            <span class="appointment-status completed">Tamamlanıb</span>
+                        </div>
+                        
+                        <div class="appointment-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>10:00 - 10:30</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-phone"></i>
+                                <span>Telefon görüşü</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-stethoscope"></i>
+                                <span>Qəbizlik, yanğı</span>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-actions">
+                            <button class="btn btn-outline btn-small">Resept yaz</button>
+                            <button class="btn btn-outline btn-small">Detallar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Sürətli Hərəkətlər</h2>
+                <div class="action-buttons">
+                    <a href="#write-prescription" class="btn btn-primary">
+                        <i class="fas fa-prescription"></i> Resept yaz
+                    </a>
+                    <a href="#view-patients" class="btn btn-outline">
+                        <i class="fas fa-users"></i> Xəstələrim
+                    </a>
+                    <a href="#set-schedule" class="btn btn-outline">
+                        <i class="fas fa-clock"></i> Cədvəl təyin et
+                    </a>
+                    <a href="#emergency" class="btn btn-danger">
+                        <i class="fas fa-ambulance"></i> Təcili xəbərdarlıq
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Recent Patients -->
+            <section id="patients" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Son Xəstələr</h2>
+                    <a href="#all-patients" class="btn btn-outline btn-small">Hamısını gör</a>
+                </div>
+                
+                <div class="patients-table-container">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>Xəstə</th>
+                                <th>Son görüş</th>
+                                <th>Diagnoz</th>
+                                <th>Status</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar small">
+                                            <i class="fas fa-user-injured"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Əli Hüseynov</h4>
+                                            <p>35 yaş, Kişi</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>20 Dek 2023</td>
+                                <td>Qrip</td>
+                                <td><span class="status-badge active">Aktiv</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Mesaj göndər"><i class="fas fa-comment"></i></button>
+                                        <button class="btn-icon" title="Resept yaz"><i class="fas fa-prescription"></i></button>
+                                        <button class="btn-icon" title="Detallar"><i class="fas fa-eye"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar small">
+                                            <i class="fas fa-user-injured"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Leyla Məmmədova</h4>
+                                            <p>28 yaş, Qadın</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>18 Dek 2023</td>
+                                <td>Bronxit</td>
+                                <td><span class="status-badge active">Aktiv</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Mesaj göndər"><i class="fas fa-comment"></i></button>
+                                        <button class="btn-icon" title="Resept yaz"><i class="fas fa-prescription"></i></button>
+                                        <button class="btn-icon" title="Detallar"><i class="fas fa-eye"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar small">
+                                            <i class="fas fa-user-injured"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Rəşid İbrahimov</h4>
+                                            <p>52 yaş, Kişi</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>15 Dek 2023</td>
+                                <td>Hipertoniya</td>
+                                <td><span class="status-badge follow-up">Növbəti görüş</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Mesaj göndər"><i class="fas fa-comment"></i></button>
+                                        <button class="btn-icon" title="Resept yaz"><i class="fas fa-prescription"></i></button>
+                                        <button class="btn-icon" title="Detallar"><i class="fas fa-eye"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Write Prescription Modal -->
+    <div id="write-prescription-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Resept yaz</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="write-prescription-form">
+                    <div class="form-group">
+                        <label for="prescription-patient">Xəstə seçin</label>
+                        <select id="prescription-patient" required>
+                            <option value="">Xəstə seçin</option>
+                            <option value="1">Əli Hüseynov (35 yaş, Kişi)</option>
+                            <option value="2">Leyla Məmmədova (28 yaş, Qadın)</option>
+                            <option value="3">Rəşid İbrahimov (52 yaş, Kişi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prescription-diagnosis">Diagnoz</label>
+                        <input type="text" id="prescription-diagnosis" placeholder="Diagnozu daxil edin" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prescription-instructions">Müalicə təlimatları</label>
+                        <textarea id="prescription-instructions" rows="3" placeholder="Müalicə təlimatlarını yazın..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Dərmanlar</label>
+                        <div id="medications-list">
+                            <div class="medication-item">
+                                <input type="text" placeholder="Dərman adı" class="medication-name">
+                                <input type="text" placeholder="Doza" class="medication-dosage">
+                                <input type="text" placeholderTezlik" class="medication-frequency">
+                                <input type="text" placeholder="Müddət" class="medication-duration">
+                                <button type="button" class="btn-icon remove-medication"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        <button type="button" id="add-medication" class="btn btn-outline btn-small">Dərman əlavə et</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prescription-pharmacy">Aptek seçin (istəyə bağlı)</label>
+                        <select id="prescription-pharmacy">
+                            <option value="">Seçin</option>
+                            <option value="1">Səhiyyə Apteki</option>
+                            <option value="2">Medikal Aptek</option>
+                            <option value="3">Əcza Aptek</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="next-appointment">Növbəti görüş tarixi</label>
+                        <input type="date" id="next-appointment">
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="send-to-pharmacy">
+                        <label for="send-to-pharmacy">Resepti seçilən aptekə göndər</label>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="send-reminder">
+                        <label for="send-reminder">Xəstəyə xatırlatma göndər</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Resepti yadda saxla və göndər</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Həkim dashboard xüsusi JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cari vaxtı göstərmək
+            function updateTime() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
+                const timeElement = document.getElementById('current-time');
+                if (timeElement) {
+                    timeElement.textContent = timeString;
+                }
+            }
+            
+            updateTime();
+            setInterval(updateTime, 60000);
+            
+            // Çıxış düyməsi
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('tibbx_current_user');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // Onlayn status toggle
+            const statusToggle = document.querySelector('.status-toggle input');
+            const statusText = document.querySelector('.status-text');
+            
+            if (statusToggle) {
+                statusToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        statusText.textContent = 'Onlayn - növbə qəbul edirsiniz';
+                        showNotification('Onlayn status aktiv edildi', 'success');
+                    } else {
+                        statusText.textContent = 'Oflayn - növbə qəbul etmirsiniz';
+                        showNotification('Onlayn status deaktiv edildi', 'info');
+                    }
+                });
+            }
+            
+            // Resept yazma modalını açmaq
+            const writePrescriptionBtn = document.querySelector('a[href="#write-prescription"]');
+            if (writePrescriptionBtn) {
+                writePrescriptionBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('write-prescription-modal').classList.add('active');
+                });
+            }
+            
+            // Dərman əlavə etmək
+            const addMedicationBtn = document.getElementById('add-medication');
+            if (addMedicationBtn) {
+                addMedicationBtn.addEventListener('click', function() {
+                    const medicationsList = document.getElementById('medications-list');
+                    const newMedication = document.createElement('div');
+                    newMedication.className = 'medication-item';
+                    newMedication.innerHTML = `
+                        <input type="text" placeholder="Dərman adı" class="medication-name">
+                        <input type="text" placeholder="Doza" class="medication-dosage">
+                        <input type="text" placeholder="Tezlik" class="medication-frequency">
+                        <input type="text" placeholder="Müddət" class="medication-duration">
+                        <button type="button" class="btn-icon remove-medication"><i class="fas fa-times"></i></button>
+                    `;
+                    medicationsList.appendChild(newMedication);
+                    
+                    // Silmə düyməsi üçün event listener əlavə et
+                    newMedication.querySelector('.remove-medication').addEventListener('click', function() {
+                        medicationsList.removeChild(newMedication);
+                    });
+                });
+            }
+            
+            // Resept yazma forması
+            const prescriptionForm = document.getElementById('write-prescription-form');
+            if (prescriptionForm) {
+                prescriptionForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Burada resept məlumatlarını yığmaq və göndərmək
+                    const patient = document.getElementById('prescription-patient').value;
+                    const diagnosis = document.getElementById('prescription-diagnosis').value;
+                    
+                    if (patient && diagnosis) {
+                        showNotification('Resept uğurla yaradıldı və göndərildi', 'success');
+                        closeModal(document.getElementById('write-prescription-modal'));
+                    } else {
+                        showNotification('Zəhmət olmasa xəstə və diagnozu doldurun', 'error');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

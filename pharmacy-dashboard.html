@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TibbX - Aptek Paneli</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dashboard Navbar -->
+    <nav class="dashboard-navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>TibbX</span>
+            </a>
+            
+            <div class="dashboard-user">
+                <div class="user-info">
+                    <span class="user-name">Səhiyyə Apteki</span>
+                    <span class="user-role">Aptek paneli</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-clinic-medical"></i>
+                </div>
+                <div class="user-dropdown">
+                    <a href="#"><i class="fas fa-user"></i> Profil</a>
+                    <a href="#"><i class="fas fa-cog"></i> Tənzimləmələr</a>
+                    <a href="index.html" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Çıxış</a>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Əsas Səhifə</a></li>
+                <li><a href="#new-prescriptions"><i class="fas fa-inbox"></i> Yeni reseptlər</a></li>
+                <li><a href="#processing"><i class="fas fa-cogs"></i> Hazırlanır</a></li>
+                <li><a href="#ready"><i class="fas fa-check-circle"></i> Hazırdır</a></li>
+                <li><a href="#delivery"><i class="fas fa-truck"></i> Çatdırılma</a></li>
+                <li><a href="#inventory"><i class="fas fa-boxes"></i> İnventar</a></li>
+                <li><a href="#orders"><i class="fas fa-shopping-cart"></i> Sifarişlər</a></li>
+                <li><a href="#reports"><i class="fas fa-chart-bar"></i> Hesabatlar</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="pharmacy-hours">
+                    <h4><i class="fas fa-clock"></i> İş saatları</h4>
+                    <p>09:00 - 22:00</p>
+                    <p class="status-open"><i class="fas fa-circle"></i> Açıqdır</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Səhiyyə Apteki Paneli</h1>
+                <p>Bugün 8 yeni resept, 12 çatdırılma və 5 hazırlanma sifarişiniz var.</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon new">
+                        <i class="fas fa-inbox"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>8</h3>
+                        <p>Yeni resept</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon processing">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Hazırlanır</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon ready">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>15</h3>
+                        <p>Çatdırılmaya hazır</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon delivery">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Çatdırılır</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- New Prescriptions -->
+            <section id="new-prescriptions" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Yeni Reseptlər</h2>
+                    <a href="#all-prescriptions" class="btn btn-outline btn-small">Hamısını gör</a>
+                </div>
+                
+                <div class="prescriptions-table-container">
+                    <table class="prescriptions-table">
+                        <thead>
+                            <tr>
+                                <th>Resept ID</th>
+                                <th>Xəstə</th>
+                                <th>Həkim</th>
+                                <th>Tarix</th>
+                                <th>Status</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#RX-20231220-001</td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar small">
+                                            <i class="fas fa-user-injured"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Əli Hüseynov</h4>
+                                            <p>Baş ağrısı</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Dr. Ayşə Əliyeva</td>
+                                <td>20 Dek 2023</td>
+                                <td><span class="status-badge new">Yeni</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Reseptə bax"><i class="fas fa-eye"></i></button>
+                                        <button class="btn btn-primary btn-small">Qəbul et</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#RX-20231219-045</td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar small">
+                                            <i class="fas fa-user-injured"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Leyla Məmmədova</h4>
+                                            <p>Öskürək</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Dr. Mehmet Yılmaz</td>
+                                <td>19 Dek 2023</td>
+                                <td><span class="status-badge new">Yeni</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Reseptə bax"><i class="fas fa-eye"></i></button>
+                                        <button class="btn btn-primary btn-small">Qəbul et</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#RX-20231219-032</td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar small">
+                                            <i class="fas fa-user-injured"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Rəşid İbrahimov</h4>
+                                            <p>Qəbizlik</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Dr. Fatma Kaya</td>
+                                <td>19 Dek 2023</td>
+                                <td><span class="status-badge new">Yeni</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Reseptə bax"><i class="fas fa-eye"></i></button>
+                                        <button class="btn btn-primary btn-small">Qəbul et</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Sürətli Hərəkətlər</h2>
+                <div class="action-buttons">
+                    <a href="#process-prescription" class="btn btn-primary">
+                        <i class="fas fa-cogs"></i> Resepti hazırla
+                    </a>
+                    <a href="#inventory-check" class="btn btn-outline">
+                        <i class="fas fa-boxes"></i> İnventarı yoxla
+                    </a>
+                    <a href="#add-medication" class="btn btn-outline">
+                        <i class="fas fa-plus-circle"></i> Dərman əlavə et
+                    </a>
+                    <a href="#delivery-setup" class="btn btn-danger">
+                        <i class="fas fa-truck"></i> Çatdırılma təyin et
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Processing Orders -->
+            <section id="processing" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Hazırlanan Sifarişlər</h2>
+                    <a href="#all-processing" class="btn btn-outline btn-small">Hamısını gör</a>
+                </div>
+                
+                <div class="orders-list">
+                    <div class="order-card">
+                        <div class="order-header">
+                            <h4>Sifariş #ORD-0012</h4>
+                            <span class="order-status processing">Hazırlanır</span>
+                        </div>
+                        
+                        <div class="order-details">
+                            <div class="detail">
+                                <i class="fas fa-user-injured"></i>
+                                <span>Əli Hüseynov</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>Başlama: 10:30</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>30 dəqiqə qalıb</span>
+                            </div>
+                        </div>
+                        
+                        <div class="medications-summary">
+                            <h5>Dərmanlar:</h5>
+                            <p>Parasetamol 500mg, Vitamin C 1000mg</p>
+                        </div>
+                        
+                        <div class="order-actions">
+                            <button class="btn btn-outline btn-small">Ləğv et</button>
+                            <button class="btn btn-primary btn-small">Hazırdır</button>
+                        </div>
+                    </div>
+                    
+                    <div class="order-card">
+                        <div class="order-header">
+                            <h4>Sifariş #ORD-0011</h4>
+                            <span class="order-status processing">Hazırlanır</span>
+                        </div>
+                        
+                        <div class="order-details">
+                            <div class="detail">
+                                <i class="fas fa-user-injured"></i>
+                                <span>Leyla Məmmədova</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>Başlama: 09:45</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>15 dəqiqə qalıb</span>
+                            </div>
+                        </div>
+                        
+                        <div class="medications-summary">
+                            <h5>Dərmanlar:</h5>
+                            <p>Amoksisilin 500mg, Öskürək şərbəti</p>
+                        </div>
+                        
+                        <div class="order-actions">
+                            <button class="btn btn-outline btn-small">Ləğv et</button>
+                            <button class="btn btn-primary btn-small">Hazırdır</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Delivery Management -->
+            <section id="delivery" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Çatdırılma Sifarişləri</h2>
+                    <a href="#all-deliveries" class="btn btn-outline btn-small">Hamısını gör</a>
+                </div>
+                
+                <div class="delivery-list">
+                    <div class="delivery-card">
+                        <div class="delivery-header">
+                            <h4>Çatdırılma #DEL-0045</h4>
+                            <span class="delivery-status on-the-way">Yoldadır</span>
+                        </div>
+                        
+                        <div class="delivery-details">
+                            <div class="detail">
+                                <i class="fas fa-user-injured"></i>
+                                <span>Rəşid İbrahimov</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Bakı, Nəsimi rayonu</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-motorcycle"></i>
+                                <span>Kuryer: Samir Əliyev</span>
+                            </div>
+                        </div>
+                        
+                        <div class="delivery-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 65%"></div>
+                            </div>
+                            <div class="progress-labels">
+                                <span>Aptekdən çıxdı</span>
+                                <span class="current">Yoldadır</span>
+                                <span>Çatdırıldı</span>
+                            </div>
+                        </div>
+                        
+                        <div class="delivery-actions">
+                            <button class="btn btn-outline btn-small">Əlaqə</button>
+                            <button class="btn btn-primary btn-small">Çatdırıldı</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Process Prescription Modal -->
+    <div id="process-prescription-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Resepti Hazırla</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="process-prescription-form">
+                    <div class="form-group">
+                        <label for="prescription-id">Resept ID</label>
+                        <input type="text" id="prescription-id" value="#RX-20231220-001" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Xəstə məlumatları</label>
+                        <div class="info-box">
+                            <p><strong>Ad:</strong> Əli Hüseynov</p>
+                            <p><strong>Yaş:</strong> 35</p>
+                            <p><strong>Diagnoz:</strong> Qrip</p>
+                            <p><strong>Həkim:</strong> Dr. Ayşə Əliyeva</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Təlimat dərmanları</label>
+                        <div class="medications-list-box">
+                            <div class="medication-item">
+                                <strong>Parasetamol 500mg</strong>
+                                <p>Doza: 1 tablet, Tezlik: gündə 3 dəfə, Müddət: 7 gün</p>
+                                <div class="inventory-check">
+                                    <span>İnventarda: 45 ədəd</span>
+                                    <button type="button" class="btn btn-outline btn-small">Əlavə et</button>
+                                </div>
+                            </div>
+                            <div class="medication-item">
+                                <strong>Vitamin C 1000mg</strong>
+                                <p>Doza: 1 tablet, Tezlik: gündə 1 dəfə, Müddət: 10 gün</p>
+                                <div class="inventory-check">
+                                    <span>İnventarda: 22 ədəd</span>
+                                    <button type="button" class="btn btn-outline btn-small">Əlavə et</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preparation-time">Hazırlanma vaxtı (dəqiqə)</label>
+                        <input type="number" id="preparation-time" value="30" min="5" max="120">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="delivery-option">Çatdırılma seçimi</label>
+                        <select id="delivery-option">
+                            <option value="pickup">Aptekdən götürmə</option>
+                            <option value="delivery" selected>Evə çatdırılma</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="notify-patient" checked>
+                        <label for="notify-patient">Xəstəyə məlumat ver</label>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="assign-courier">
+                        <label for="assign-courier">Kuryer təyin et</label>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline">Ləğv et</button>
+                        <button type="submit" class="btn btn-primary">Resepti qəbul et və hazırla</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Aptek dashboard xüsusi JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Çıxış düyməsi
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('tibbx_current_user');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // Resept qəbul etmək düymələri
+            const acceptPrescriptionBtns = document.querySelectorAll('.prescriptions-table .btn-primary');
+            acceptPrescriptionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const prescriptionId = row.cells[0].textContent;
+                    const patientName = row.querySelector('.patient-cell h4').textContent;
+                    
+                    // Modalı aç və məlumatları doldur
+                    const modal = document.getElementById('process-prescription-modal');
+                    document.getElementById('prescription-id').value = prescriptionId;
+                    
+                    // Xəstə məlumatlarını yenilə
+                    const infoBox = modal.querySelector('.info-box');
+                    infoBox.innerHTML = `
+                        <p><strong>Ad:</strong> ${patientName}</p>
+                        <p><strong>Yaş:</strong> 35</p>
+                        <p><strong>Diagnoz:</strong> Qrip</p>
+                        <p><strong>Həkim:</strong> Dr. Ayşə Əliyeva</p>
+                    `;
+                    
+                    modal.classList.add('active');
+                });
+            });
+            
+            // Resept hazırlama forması
+            const processForm = document.getElementById('process-prescription-form');
+            if (processForm) {
+                processForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const prescriptionId = document.getElementById('prescription-id').value;
+                    showNotification(`${prescriptionId} resepti uğurla qəbul edildi və hazırlanmağa başladı`, 'success');
+                    closeModal(document.getElementById('process-prescription-modal'));
+                });
+            }
+        });
+    </script>
+</body>
+</html>

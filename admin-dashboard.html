@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TibbX - Admin Paneli</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dashboard Navbar -->
+    <nav class="dashboard-navbar admin-navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>TibbX</span>
+            </a>
+            
+            <div class="dashboard-user">
+                <div class="user-info">
+                    <span class="user-name">Admin Panel</span>
+                    <span class="user-role">Super Admin</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <div class="user-dropdown">
+                    <a href="#"><i class="fas fa-user-shield"></i> Admin Profil</a>
+                    <a href="#"><i class="fas fa-cog"></i> Sistem Tənzimləmələri</a>
+                    <a href="index.html" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Çıxış</a>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar admin-sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#users"><i class="fas fa-users"></i> İstifadəçilər</a></li>
+                <li><a href="#doctors"><i class="fas fa-user-md"></i> Həkimlər</a></li>
+                <li><a href="#pharmacies"><i class="fas fa-clinic-medical"></i> Apteklər</a></li>
+                <li><a href="#appointments"><i class="fas fa-calendar-alt"></i> Randevular</a></li>
+                <li><a href="#prescriptions"><i class="fas fa-prescription"></i> Reseptlər</a></li>
+                <li><a href="#transactions"><i class="fas fa-money-bill-wave"></i> Ödənişlər</a></li>
+                <li><a href="#reports"><i class="fas fa-chart-bar"></i> Hesabatlar</a></li>
+                <li><a href="#system"><i class="fas fa-cogs"></i> Sistem</a></li>
+                <li><a href="#settings"><i class="fas fa-sliders-h"></i> Tənzimləmələr</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <h4><i class="fas fa-server"></i> Sistem Statusu</h4>
+                    <p class="status-active"><i class="fas fa-circle"></i> Aktiv</p>
+                    <p>Son yeniləmə: 5 dəq əvvəl</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <p>Sistem statistikaları və idarəetmə paneli</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card admin-stat">
+                    <div class="stat-icon total-users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1,247</h3>
+                        <p>Ümumi İstifadəçi</p>
+                        <span class="stat-change positive">+12%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card admin-stat">
+                    <div class="stat-icon active-doctors">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>89</h3>
+                        <p>Aktiv Həkim</p>
+                        <span class="stat-change positive">+5%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card admin-stat">
+                    <div class="stat-icon pharmacies">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>42</h3>
+                        <p>Aktiv Aptek</p>
+                        <span class="stat-change positive">+8%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card admin-stat">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>₼ 45,280</h3>
+                        <p>Bu Ay Gəlir</p>
+                        <span class="stat-change positive">+18%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Overview -->
+            <div class="system-overview">
+                <div class="overview-card">
+                    <h3><i class="fas fa-chart-line"></i> Aktivlik Qrafiki</h3>
+                    <div class="chart-placeholder">
+                        <!-- Burada chart olacaq -->
+                        <div class="fake-chart">
+                            <div class="chart-bar" style="height: 70%"></div>
+                            <div class="chart-bar" style="height: 85%"></div>
+                            <div class="chart-bar" style="height: 60%"></div>
+                            <div class="chart-bar" style="height: 90%"></div>
+                            <div class="chart-bar" style="height: 75%"></div>
+                            <div class="chart-bar" style="height: 95%"></div>
+                            <div class="chart-bar" style="height: 80%"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>B.e.</span>
+                            <span>Ç.a.</span>
+                            <span>Ç.</span>
+                            <span>C.a.</span>
+                            <span>C.</span>
+                            <span>Ş.</span>
+                            <span>B.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="overview-card">
+                    <h3><i class="fas fa-exclamation-circle"></i> Sistem Bildirişləri</h3>
+                    <div class="notifications-list">
+                        <div class="notification-item warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h4>2 aptek inventar aşağı</h4>
+                                <p>10 dəqiqə əvvəl</p>
+                            </div>
+                        </div>
+                        <div class="notification-item info">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <h4>5 yeni həkim qeydiyyatı</h4>
+                                <p>1 saat əvvəl</p>
+                            </div>
+                        </div>
+                        <div class="notification-item success">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Sistem backup tamamlandı</h4>
+                                <p>2 saat əvvəl</p>
+                            </div>
+                        </div>
+                        <div class="notification-item error">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <h4>Ödəniş API problem</h4>
+                                <p>6 saat əvvəl</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Management -->
+            <section id="users" class="dashboard-section">
+                <div class="section-header">
+                    <h2>İstifadəçi İdarəetməsi</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-outline btn-small">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn btn-primary btn-small" id="add-user-btn">
+                            <i class="fas fa-plus"></i> İstifadəçi əlavə et
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="users-table-container">
+                    <div class="table-filters">
+                        <div class="filter-group">
+                            <input type="text" placeholder="İstifadəçi axtar...">
+                            <button class="btn-icon"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="filter-group">
+                            <select>
+                                <option>Bütün rollar</option>
+                                <option>Xəstə</option>
+                                <option>Həkim</option>
+                                <option>Aptek</option>
+                                <option>Admin</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select>
+                                <option>Bütün statuslar</option>
+                                <option>Aktiv</option>
+                                <option>Bloklanmış</option>
+                                <option>Qeydiyyat gözləyir</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>İstifadəçi</th>
+                                <th>Rol</th>
+                                <th>Qeydiyyat tarixi</th>
+                                <th>Status</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar small">
+                                            <i class="fas fa-user-injured"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Əli Hüseynov</h4>
+                                            <p>ali@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-badge patient">Xəstə</span></td>
+                                <td>15 Yan 2023</td>
+                                <td><span class="status-badge active">Aktiv</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Redaktə et"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Blokla"><i class="fas fa-ban"></i></button>
+                                        <button class="btn-icon" title="Sil"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar small">
+                                            <i class="fas fa-user-md"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Dr. Ayşə Əliyeva</h4>
+                                            <p>doctor@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-badge doctor">Həkim</span></td>
+                                <td>10 Yan 2023</td>
+                                <td><span class="status-badge active">Aktiv</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Redaktə et"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Blokla"><i class="fas fa-ban"></i></button>
+                                        <button class="btn-icon" title="Sil"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#003</td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar small">
+                                            <i class="fas fa-clinic-medical"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Səhiyyə Apteki</h4>
+                                            <p>pharmacy@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-badge pharmacy">Aptek</span></td>
+                                <td>05 Yan 2023</td>
+                                <td><span class="status-badge active">Aktiv</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Redaktə et"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Blokla"><i class="fas fa-ban"></i></button>
+                                        <button class="btn-icon" title="Sil"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#004</td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar small">
+                                            <i class="fas fa-user-injured"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Leyla Məmmədova</h4>
+                                            <p>leyla@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-badge patient">Xəstə</span></td>
+                                <td>20 Dek 2023</td>
+                                <td><span class="status-badge pending">Qeydiyyat gözləyir</span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="Təsdiq et"><i class="fas fa-check"></i></button>
+                                        <button class="btn-icon" title="Rədd et"><i class="fas fa-times"></i></button>
+                                        <button class="btn-icon" title="Sil"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="table-pagination">
+                        <button class="btn-icon"><i class="fas fa-chevron-left"></i></button>
+                        <span class="page-number active">1</span>
+                        <span class="page-number">2</span>
+                        <span class="page-number">3</span>
+                        <button class="btn-icon"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Recent Activity -->
+            <section id="recent-activity" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Son Fəaliyyətlər</h2>
+                    <a href="#all-activities" class="btn btn-outline btn-small">Hamısını gör</a>
+                </div>
+                
+                <div class="activity-timeline">
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Yeni həkim qeydiyyatı</h4>
+                            <p>Dr. Mehmet Yılmaz sistemə qoşuldu</p>
+                            <span class="activity-time">10 dəqiqə əvvəl</span>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-prescription"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Yeni resept yaradıldı</h4>
+                            <p>Dr. Ayşə Əliyeva tərəfindən resept yazıldı</p>
+                            <span class="activity-time">1 saat əvvəl</span>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Aptek inventar xəbərdarlığı</h4>
+                            <p>Səhiyyə Aptekində 5 dərman bitmək üzrədir</p>
+                            <span class="activity-time">2 saat əvvəl</span>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon error">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Ödəniş uğursuz oldu</h4>
+                            <p>#PAY-12345 ödənişi uğursuz oldu</p>
+                            <span class="activity-time">6 saat əvvəl</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="add-user-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yeni İstifadəçi Əlavə Et</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="add-user-form">
+                    <div class="form-group">
+                        <label for="new-user-role">Rol</label>
+                        <select id="new-user-role" required>
+                            <option value="">Seçin</option>
+                            <option value="patient">Xəstə</option>
+                            <option value="doctor">Həkim</option>
+                            <option value="pharmacy">Aptek</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new-user-firstname">Ad</label>
+                            <input type="text" id="new-user-firstname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-user-lastname">Soyad</label>
+                            <input type="text" id="new-user-lastname" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-user-email">E-poçt</label>
+                        <input type="email" id="new-user-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-user-phone">Telefon</label>
+                        <input type="tel" id="new-user-phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-user-password">Şifrə</label>
+                        <input type="password" id="new-user-password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-user-status">Status</label>
+                        <select id="new-user-status" required>
+                            <option value="active">Aktiv</option>
+                            <option value="pending">Gözləyir</option>
+                            <option value="blocked">Bloklanmış</option>
+                        </select>
+                    </div>
+                    
+                    <div id="doctor-fields" class="hidden-fields">
+                        <div class="form-group">
+                            <label for="new-doctor-specialty">İxtisas</label>
+                            <input type="text" id="new-doctor-specialty">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-doctor-license">Lisenziya nömrəsi</label>
+                            <input type="text" id="new-doctor-license">
+                        </div>
+                    </div>
+                    
+                    <div id="pharmacy-fields" class="hidden-fields">
+                        <div class="form-group">
+                            <label for="new-pharmacy-address">Ünvan</label>
+                            <input type="text" id="new-pharmacy-address">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-pharmacy-license">Lisenziya nömrəsi</label>
+                            <input type="text" id="new-pharmacy-license">
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline close-modal-btn">Ləğv et</button>
+                        <button type="submit" class="btn btn-primary">İstifadəçi yarat</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Admin dashboard xüsusi JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Çıxış düyməsi
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('tibbx_admin');
+                    localStorage.removeItem('tibbx_current_user');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // İstifadəçi əlavə etmək düyməsi
+            const addUserBtn = document.getElementById('add-user-btn');
+            if (addUserBtn) {
+                addUserBtn.addEventListener('click', function() {
+                    document.getElementById('add-user-modal').classList.add('active');
+                });
+            }
+            
+            // Yeni istifadəçi formunda rol dəyişdikdə
+            const newUserRole = document.getElementById('new-user-role');
+            if (newUserRole) {
+                newUserRole.addEventListener('change', function() {
+                    const doctorFields = document.getElementById('doctor-fields');
+                    const pharmacyFields = document.getElementById('pharmacy-fields');
+                    
+                    // Bütün əlavə sahələri gizlətmək
+                    if (doctorFields) doctorFields.style.display = 'none';
+                    if (pharmacyFields) pharmacyFields.style.display = 'none';
+                    
+                    // Seçilən rol üçün sahələri göstərmək
+                    if (this.value === 'doctor' && doctorFields) {
+                        doctorFields.style.display = 'block';
+                    } else if (this.value === 'pharmacy' && pharmacyFields) {
+                        pharmacyFields.style.display = 'block';
+                    }
+                });
+            }
+            
+            // Yeni istifadəçi formu
+            const addUserForm = document.getElementById('add-user-form');
+            if (addUserForm) {
+                addUserForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const role = document.getElementById('new-user-role').value;
+                    const firstName = document.getElementById('new-user-firstname').value;
+                    const lastName = document.getElementById('new-user-lastname').value;
+                    const email = document.getElementById('new-user-email').value;
+                    
+                    if (role && firstName && lastName && email) {
+                        showNotification('Yeni istifadəçi uğurla yaradıldı', 'success');
+                        closeModal(document.getElementById('add-user-modal'));
+                    } else {
+                        showNotification('Zəhmət olmasa bütün tələb olunan sahələri doldurun', 'error');
+                    }
+                });
+            }
+            
+            // Cədvəl sətirlərindəki düymələr üçün event listener
+            document.querySelectorAll('.users-table .btn-icon').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const action = this.getAttribute('title');
+                    const row = this.closest('tr');
+                    const userName = row.querySelector('.user-cell h4').textContent;
+                    
+                    if (action === 'Redaktə et') {
+                        showNotification(`${userName} redaktə rejiminə açıldı`, 'info');
+                    } else if (action === 'Blokla') {
+                        if (confirm(`${userName} istifadəçisini bloklamaq istədiyinizə əminsiniz?`)) {
+                            showNotification(`${userName} uğurla bloklandı`, 'success');
+                        }
+                    } else if (action === 'Sil') {
+                        if (confirm(`${userName} istifadəçisini silmək istədiyinizə əminsiniz? Bu əməliyyat geri qaytarıla bilməz.`)) {
+                            showNotification(`${userName} uğurla silindi`, 'success');
+                        }
+                    } else if (action === 'Təsdiq et') {
+                        showNotification(`${userName} qeydiyyatı təsdiqləndi`, 'success');
+                    } else if (action === 'Rədd et') {
+                        showNotification(`${userName} qeydiyyatı rədd edildi`, 'warning');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
